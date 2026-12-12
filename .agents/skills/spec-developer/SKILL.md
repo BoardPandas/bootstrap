@@ -82,7 +82,7 @@ Every prompt must name the feature so the explorer can focus its search:
 4. **Tests subagent (medium/large):** "Understand the test setup, patterns, and coverage gaps around the areas '$ARGUMENTS' will touch. WHY: The spec must include a test plan that matches the existing test infrastructure."
 5. **Data flow subagent (if applicable):** "Trace how data flows from input to storage to display for an existing feature similar to '$ARGUMENTS'. WHY: The new feature's data flow must integrate with existing patterns."
 
-### 1b. LL-G and BP check (RULE 1 and RULE 3, mandatory)
+### 1b. LL-G and BP check (RULE 1 and RULE 3)
 
 While the explorers run, consult both knowledge bases:
 
@@ -164,7 +164,7 @@ Produce an implementation plan sized per the table above, covering:
 - State management approach (if applicable)
 
 ### 3. Implementation Steps
-Numbered steps in implementation order, grouped into **checkpoints**: commit-sized chunks that each complete well under 50% of a session's context, so the implementing session can commit, `/compact`, or hand off between them. For each step:
+Numbered steps in implementation order, grouped into **checkpoints**: commit-sized chunks that each fit comfortably in one session, so the implementing session can commit, `/compact`, or hand off between them. For each step:
 - `Files:` every file the step may create or modify. A builder working the step stays inside this list.
 - `Needs:` the earlier step(s) whose output this step actually reads (a type it imports, a function it calls, a table it queries), or `none`. Typing order is not a dependency: if you cannot name what crosses from that step into this one, write `none`. Steps with `Needs: none` and no overlapping `Files:` can run in parallel, one builder each.
 - What to add or change (specific, not vague)

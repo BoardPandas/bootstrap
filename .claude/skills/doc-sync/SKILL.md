@@ -22,7 +22,7 @@ You are responsible for keeping `Docs/` aligned with the codebase. This skill pr
 
 ## Resolve the docs root (do this first)
 
-Before any mode runs, determine the canonical documentation folder and reuse that exact name for the entire run. Do NOT assume `Docs/` exists just because a case-insensitive check passes.
+Before any mode runs, determine the canonical documentation folder and reuse that exact name for the entire run. Do not assume `Docs/` exists just because a case-insensitive check passes.
 
 1. List the repo-root entries and look for an existing docs folder **case-insensitively**: match `Docs`, `docs`, `DOCS`, or any other casing. On Windows and macOS the filesystem is case-insensitive, so `Docs/` and `docs/` resolve to the same directory; on Linux and in git they do not. Use `git ls-files` to see the case git actually tracks:
    ```bash
@@ -317,14 +317,14 @@ For update mode, single-page jobs are usually fine without subagents. Spawn suba
 
 ## Enforcement rules
 
-- NEVER invent line numbers, file paths, function names, or behavior. If a claim has no source, write `_TBD_` with a one-line reason.
-- NEVER modify content outside `BEGIN:AUTOGEN` / `END:AUTOGEN` markers in update mode.
-- NEVER skip the AUTOGEN markers — they are the contract that makes incremental updates safe.
-- NEVER write to a path outside the resolved docs root `{DOCS_ROOT}/` (the legacy README at the repo root is left alone unless the user asks). Never create a second docs folder in a different case than the one that already exists.
-- NEVER delete a generated page automatically. Pages that lose all their sections move to `Docs/archive/` with a note in `_meta/SUMMARY.md`; only the user deletes from archive.
-- ALWAYS use `graph TD` for flowcharts, quote all Mermaid node text, and validate diagrams when `mmdc` is available.
-- ALWAYS update `Docs/_meta/GENERATION.md` after a successful run so the next update knows the base commit.
-- ALWAYS keep `Docs/_toc.yaml` and `Docs/README.md` in sync — every TOC page must appear in the README index, and every README link must point to a TOC-tracked file.
+- Cite only line numbers, file paths, function names, and behavior you read in the source. If a claim has no source, write `_TBD_` with a one-line reason.
+- In update mode, change content only inside `BEGIN:AUTOGEN` / `END:AUTOGEN` markers; everything outside them belongs to humans.
+- Write the AUTOGEN markers on every generated section — they are the contract that makes incremental updates safe.
+- Write only inside the resolved docs root `{DOCS_ROOT}/` (the legacy README at the repo root is left alone unless the user asks). Do not create a second docs folder in a different case than the one that already exists.
+- Do not delete a generated page automatically. Pages that lose all their sections move to `Docs/archive/` with a note in `_meta/SUMMARY.md`; only the user deletes from archive.
+- Use `graph TD` for flowcharts, quote all Mermaid node text, and validate diagrams when `mmdc` is available.
+- Update `Docs/_meta/GENERATION.md` after a successful run so the next update knows the base commit.
+- Keep `Docs/_toc.yaml` and `Docs/README.md` in sync — every TOC page appears in the README index, and every README link points to a TOC-tracked file.
 
 ## Final checklist before reporting completion
 

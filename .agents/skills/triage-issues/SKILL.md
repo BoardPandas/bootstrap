@@ -134,11 +134,11 @@ SCOPE:
   actual in VERIFICATION.
 
 DO NOT:
-- Do NOT edit CHANGELOG.md or bump any version. The coordinating session owns
+- Do not edit CHANGELOG.md or bump any version. The coordinating session owns
   those files; editing them here creates merge conflicts across parallel agents.
-- Do NOT commit to, merge into, or push the main branch.
-- Do NOT close, comment on, or label the GitHub issue.
-- Do NOT run a local dev server or any long-running process.
+- Do not commit to, merge into, or push the main branch.
+- Do not close, comment on, or label the GitHub issue.
+- Do not run a local dev server or any long-running process.
 
 IF YOU ARE RESUMED with a UNIT / VERDICT / REASON / EVIDENCE / SCOPE message,
 your fix failed verification after it was merged. Follow its SCOPE exactly:

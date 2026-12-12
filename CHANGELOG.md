@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.30.2] - 2026-12-12
+
+### Added
+- `https://claude.dev/` (Anthropic's developer blog) is now a living source in `source-urls.md`, so `update-practices` picks up harness guidance such as "Unhobbling agent harnesses" (2026-12-08). The dated article itself is not listed, per the file's inclusion policy.
+
+### Changed
+- Subagents are no longer pushed on every task. Agent descriptions drop "Use PROACTIVELY" and say when spawning is worth it, and `CLAUDE.md` "Subagent Usage" limits delegation to context-flooding reads and parallel work. The article measured mandatory delegation raising cost about 55% with no accuracy gain on current models.
+- Capitalized emphasis (MANDATORY, MUST, NEVER, ALWAYS, Do NOT, ALL) is gone from `CLAUDE.md`, rules, skills, `instructions.md`, and hook messages. Every rule keeps its content, and the LL-G/BP rules now say why they apply. Severity labels (CRITICAL, IMPORTANT, HIGH) are unchanged.
+- The comment rule in Coding Standards now says to match the surrounding code's comment density, naming, and idiom.
+- The fixed "50% context" budget is gone from `CLAUDE.md`, `instructions.md`, `init-repo`, and `spec-developer`: compact when earlier context no longer matters.
+
 ## [0.30.1] - 2026-11-26
 
 ### Fixed
@@ -353,7 +364,8 @@ knowing the solution.
 
 Older releases are in [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
-[Unreleased]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.1...HEAD
+[Unreleased]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.2...HEAD
+[0.30.2]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.1...v0.30.2
 [0.30.1]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.0...v0.30.1
 [0.30.0]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.29.4...v0.30.0
 [0.29.4]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.29.3...v0.29.4

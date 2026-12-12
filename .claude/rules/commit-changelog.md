@@ -50,7 +50,7 @@ the version in the new CHANGELOG.md heading must be identical.
 - Every commit bumps at least **Patch**, no exceptions.
 - A higher segment incrementing resets all lower segments to 0.
 - A commit with both a feature and a fix takes the **highest** applicable bump.
-- **NEVER bump Major autonomously.** Ask the user first, even when the change
+- **Never bump Major autonomously.** Ask the user first, even when the change
   looks breaking. The user decides when Major moves.
 - If unsure between Minor and Patch, ask.
 

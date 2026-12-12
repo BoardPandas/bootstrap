@@ -52,7 +52,7 @@ One artifact, one owner, one approval. Never skip straight to a diff for work la
 - Handle errors explicitly -- never swallow exceptions silently.
 - Validate inputs at system boundaries (user input, API responses, file I/O).
 - Avoid premature abstraction. Three similar lines beat a forced helper.
-- Comment only non-obvious "why", not self-explanatory code.
+- Match the surrounding code's comment density, naming, and idiom; a new comment explains a non-obvious "why", not what the code does.
 - Split files over 500 lines.
 
 ## Things Claude Gets Wrong
@@ -81,10 +81,10 @@ Loads top-down: user -> project root -> subfolder.
 
 ## Subagent Usage
 
-Offload online research, doc fetching, log analysis, and codebase exploration to subagents to keep main context narrow.
+Delegate when the reading would flood the main context and only the conclusion matters (wide codebase sweeps, long logs, multi-page docs), or when independent work can run in parallel. Do a lookup of a few tool calls inline: each handoff costs tokens and drops detail.
 
 - **Include a "why"** in every subagent prompt.
-- **Parallel exploration:** Spin up parallel custom `explorer` subagents (not built-in `Explore`, which loads every MCP schema).
+- **Parallel exploration:** use the custom `explorer` agent (not built-in `Explore`, which loads every MCP schema), one per competing approach.
 - Subagents are resumable, run in the background by default, and nest up to 5 levels deep.
 
 ## Frontmatter
@@ -122,7 +122,7 @@ Server-side projects deploy whole onto **Cloudflare** or **Railway** (fixed on b
 ## Context Management
 
 - Keep `CLAUDE.md` under 16 KB and always-on context under 20 KB (`wc -c`); `npm run check:claude` enforces both, and `sync:codex` caps `AGENTS.md` at 24,000 B for Antigravity.
-- Keep tasks under 50% context; use `/compact` proactively and fresh sessions for unrelated topics.
+- Start a fresh session for an unrelated topic; `/compact` when earlier context no longer matters, not at a fixed percentage.
 - **Preserve prompt cache:** lock MCP/tools and model at session start.
 - **Code bias fix:** if stuck, prototype isolated in a fresh folder then port in.
 - Write failed attempts to `.claude/agent-memory/debugging.md`; use `/handoff` before ending a session.
@@ -143,7 +143,7 @@ Skills auto-discover from `.claude/skills/`; full tables in `README.md`, `instru
 1. Read URLs from `.claude/references/source-urls.md` -- never hardcode URLs in skills.
 2. Check `.claude/references/tools.md` before running CLI tools; offer to install missing ones.
 
-## RULE 0: Read-Only First (MANDATORY)
+## RULE 0: Read-Only First
 
 **Gather information before taking action. Read-only commands first. Modifications only with user approval.**
 
@@ -151,15 +151,15 @@ Skills auto-discover from `.claude/skills/`; full tables in `README.md`, `instru
 - Requires approval: state-changing commands (`Set-*`, `Remove-*`, `Stop-*`, writes to shared systems).
 - Never without explicit request: destructive operations (recursive deletes, credential resets, formatting). (BP `safety/read-only-first-rule`.)
 
-## RULE 1 -- Check LL-G Before Scripting (MANDATORY)
+## RULE 1 -- Check LL-G Before Scripting
 
-**Before writing scripts, API calls, or automation, fetch `https://raw.githubusercontent.com/BoardPandas/LL-G/main/llms.txt`, then `kb/<tech>/llms.txt` for each technology used. Read ALL HIGH-severity entries plus matching MEDIUM entries.**
+**Before writing scripts, API calls, or automation, fetch `https://raw.githubusercontent.com/BoardPandas/LL-G/main/llms.txt`, then `kb/<tech>/llms.txt` for each technology used. Read all HIGH-severity entries plus matching MEDIUM entries.**
 
-Includes `kb/claude-code/` and `kb/antigravity-cli/` for config/hook work. Full procedure in `.claude/rules/llg-check.md`. Route new discoveries back via `/add-lesson` (atomic GitHub commit with `gh`).
+LL-G records failures specific to this org's stack that no model knows from training. Includes `kb/claude-code/` and `kb/antigravity-cli/` for config/hook work. Full procedure in `.claude/rules/llg-check.md`. Route new discoveries back via `/add-lesson` (atomic GitHub commit with `gh`).
 
 ## RULE 3 -- Check BP Before Starting New Work
 
-**When onboarding a repo, starting a feature, or setting up tooling, fetch `https://raw.githubusercontent.com/BoardPandas/BP/main/llms.txt`, then `practices/<concern>/llms.txt`. Load ALL FOUNDATIONAL entries plus matching RECOMMENDED entries.** Full procedure in `.claude/rules/bp-check.md`.
+**When onboarding a repo, starting a feature, or setting up tooling, fetch `https://raw.githubusercontent.com/BoardPandas/BP/main/llms.txt`, then `practices/<concern>/llms.txt`. Load all FOUNDATIONAL entries plus matching RECOMMENDED entries.** Full procedure in `.claude/rules/bp-check.md`.
 
 ---
 
@@ -264,7 +264,7 @@ the version in the new CHANGELOG.md heading must be identical.
 - Every commit bumps at least **Patch**, no exceptions.
 - A higher segment incrementing resets all lower segments to 0.
 - A commit with both a feature and a fix takes the **highest** applicable bump.
-- **NEVER bump Major autonomously.** Ask the user first, even when the change
+- **Never bump Major autonomously.** Ask the user first, even when the change
   looks breaking. The user decides when Major moves.
 - If unsure between Minor and Patch, ask.
 
