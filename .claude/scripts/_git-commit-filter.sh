@@ -375,55 +375,8 @@ command_sets_skip_changelog() {
   return "$result"
 }
 
-# Reads the "version" field out of package.json content on stdin.
-read_version() {
-  sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1
-}
-
-# The version this commit is shipping, per the working tree. Empty when the repo
-# has no package.json -- the template is cloned into non-Node repos too, and a
-# gate that blocks every commit there is a gate people rip out.
-current_version() {
-  [ -f package.json ] || return 0
-  read_version < package.json
-}
-
-# ---------------------------------------------------------------------------
-# The three checks below test STATE and CONSEQUENCE, never the command's text.
-#
-# A PreToolUse hook fires BEFORE the command runs, so the tempting shortcut is to
-# accept any command that *says* it stages the changelog. That is a gate on
-# intent, and intent is satisfiable without doing the thing: `git add CHANGELOG.md`
-# stages nothing when the file is unmodified, so the exemption fires for exactly
-# the commits it exists to stop. This file carried that bug until 2026-08-21.
-# (LL-G kb/claude-code/hook-validates-text-not-state.md)
-#
-# Diffing against HEAD instead of the index is what removes the need for any text
-# exemption: it sees the edit whether or not it has been staged yet. The tradeoff
-# is real and belongs in the block message -- the changelog edit must be its own
-# step, before the commit call.
-# ---------------------------------------------------------------------------
-
-# True when CHANGELOG.md differs from HEAD (staged or merely edited).
-changelog_was_edited() {
-  ! git diff --quiet HEAD -- CHANGELOG.md 2>/dev/null
-}
-
-# True when package.json's version differs from HEAD's.
-version_was_bumped() {
-  [ -f package.json ] || return 0
-  local now before
-  now=$(current_version)
-  before=$(git show HEAD:package.json 2>/dev/null | read_version)
-  [ -n "$now" ] && [ "$now" != "$before" ]
-}
-
-# True when CHANGELOG.md actually names the version being shipped. "The file
-# changed" is weak; "the file documents this release" is the invariant, and it is
-# the one that catches an edit that silently landed in the wrong section.
-changelog_names_version() {
-  local v
-  v=$(current_version)
-  [ -n "$v" ] || return 0
-  grep -qF "## [$v]" CHANGELOG.md 2>/dev/null
-}
+# The changelog contract lives in its own file, loaded from here rather than by
+# each hook: a repo that syncs this filter but keeps a customized gate script
+# would otherwise lose read_version, changelog_was_edited and friends, and a
+# missing function inside `check || fail` blocks every commit.
+. "$(dirname "${BASH_SOURCE[0]}")/_changelog-contract.sh"

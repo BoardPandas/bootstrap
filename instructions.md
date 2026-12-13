@@ -488,7 +488,7 @@ Guardrails cover: component patterns, styling conventions, accessibility require
 The template includes hooks in `.claude/settings.json`:
 
 - **SessionStart:** Always surfaces RULE 1 and RULE 3 with the public LL-G/BP GitHub indexes. It does not inspect client credentials or depend on a coordination service.
-- **PreToolUse (git commit):** Blocks PowerShell here-string syntax, reminds about the changelog/version bump, and blocks commits that do not stage `CHANGELOG.md` (merge commits and `SKIP_CHANGELOG=1` are exempt).
+- **PreToolUse (git commit):** Blocks PowerShell here-string syntax, reminds about the changelog/version bump, and blocks commits that break the target repo's changelog contract: a `## [X.Y.Z]` section plus a matching version bump by default, a new file where `changelog.d/` is tracked, or an `[Unreleased]` entry plus a bump where versions get no heading (merge commits, `--amend`, and `SKIP_CHANGELOG=1` are exempt; a repo with no changelog is not gated).
 - **PreToolUse (EnterPlanMode):** Prompts a knowledge-base check before planning.
 - **PreToolUse (Write|Edit):** Surfaces the LL-G shelf for the file's technology, once per session per shelf.
 - **PostToolUse (git commit):** Prompts evaluation of whether the committed work should be contributed back to LL-G or BP.

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.30.4] - 2026-12-12
+
+### Fixed
+- The commit gate no longer blocks commits that follow the target repo's own changelog rules. A repo that tracks `changelog.d/` now needs a new change file there, and a repo that collects entries under `[Unreleased]` with unheaded versions (such as LL-G) now needs an `[Unreleased]` entry plus a version bump. Before this, both needed `SKIP_CHANGELOG=1`. A repo with no changelog is not gated, and the advisory reminder gives the same steps the gate enforces. Repos that keep this template's contract are checked exactly as before, and a stray `[Unreleased]` entry cannot loosen that.
+
 ## [0.30.3] - 2026-12-12
 
 ### Changed
@@ -370,7 +375,8 @@ knowing the solution.
 
 Older releases are in [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
-[Unreleased]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.3...HEAD
+[Unreleased]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.4...HEAD
+[0.30.4]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.3...v0.30.4
 [0.30.3]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.2...v0.30.3
 [0.30.2]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.1...v0.30.2
 [0.30.1]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.0...v0.30.1

@@ -293,4 +293,7 @@ genuinely trivial commit, prefix the command itself -- `SKIP_CHANGELOG=1 git com
 variable in an earlier command does not reach it.
 
 The gate judges the repo the command targets, `cd otherrepo && ...` and `git -C
-otherrepo ...` included -- not whichever repo the session started in.
+otherrepo ...` included -- not whichever repo the session started in. A target that keeps
+a different contract is held to its own: a new file under a tracked `changelog.d/`, or an
+`[Unreleased]` entry plus a bump where `[Unreleased]` has entries and the version has no
+heading. A repo with no changelog is not gated.

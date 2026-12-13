@@ -22,7 +22,29 @@ is_git_commit || exit 0
 # blocker then lets through (and, worse, stays silent for ones it blocks).
 anchor_to_repo_root || exit 0
 is_changelog_exempt && exit 0
-changelog_was_edited && version_was_bumped && changelog_names_version && exit 0
+changelog_contract_met && exit 0
+
+# A repo that keeps its own changelog contract gets that contract's steps; the
+# blocker names the specific miss.
+case "$(changelog_policy)" in
+  fragments)
+    emit_context PreToolUse "=== CHANGE FILE REQUIRED ===
+
+This repo records each commit as a new file under changelog.d/ (see its
+.claude/rules/commit-changelog.md); the version is assigned at release. Add one,
+git add changelog.d/, then retry -- as its own step, before the commit call."
+    exit 0
+    ;;
+  unreleased)
+    emit_context PreToolUse "=== CHANGELOG & VERSION UPDATE REQUIRED ===
+
+This repo collects entries under '## [Unreleased]' in CHANGELOG.md and gives
+versions no heading. Add an entry there from the user's perspective, bump the
+version in package.json (at least Patch), git add CHANGELOG.md package.json,
+then retry -- as its own step, before the commit call."
+    exit 0
+    ;;
+esac
 
 MSG=$(cat <<EOF
 === CHANGELOG & VERSION UPDATE REQUIRED ===

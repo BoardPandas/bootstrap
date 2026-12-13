@@ -389,4 +389,8 @@ test("both commit hooks source the shared filter rather than reimplementing it",
     const text = readFileSync(join(SCRIPTS, f), "utf8");
     assert.match(text, /_git-commit-filter\.sh/, `${f} must source the shared filter`);
   }
+  // Loaded by the filter, not by each hook, so a customized gate that sources
+  // only the filter keeps working after a template sync.
+  const filter = readFileSync(join(SCRIPTS, "_git-commit-filter.sh"), "utf8");
+  assert.match(filter, /\. "\$\(dirname "\$\{BASH_SOURCE\[0\]\}"\)\/_changelog-contract\.sh"/);
 });
