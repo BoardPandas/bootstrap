@@ -108,7 +108,7 @@ This file is a catalog. When you design `_toc.yaml`, pick categories from here b
 - Source: domain terms encountered across pages
 - Sections: Terms (one entry per term) and Acronyms, matching `templates/_toc.yaml.template`
 
-## When NOT to add a page
+## When not to add a page
 
 - The category exists in the catalog but the repo has no source for it. Example: no `Dockerfile`, no compose file, no IaC ⇒ skip Runbook.
 - The page would have fewer than 3 substantive sections after honest writing.

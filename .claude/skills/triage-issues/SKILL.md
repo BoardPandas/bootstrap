@@ -143,7 +143,7 @@ SCOPE:
   and report BLOCKED, with the failing command, file:line, and expected vs
   actual in VERIFICATION.
 
-DO NOT:
+Do not:
 - Do not edit CHANGELOG.md or bump any version. The coordinating session owns
   those files; editing them here creates merge conflicts across parallel agents.
 - Do not commit to, merge into, or push the main branch.

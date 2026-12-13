@@ -16,7 +16,7 @@
 ## Responsibilities
 
 - {What this module owns}
-- {What it explicitly does NOT own}
+- {What it explicitly does not own}
 
 Sources: {entry-file citations}
 <!-- END:AUTOGEN {page_id}_responsibilities -->

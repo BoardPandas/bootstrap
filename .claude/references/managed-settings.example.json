@@ -97,7 +97,7 @@
   "//requiredMinimumVersion": "Refuse to start on an unapproved CLI version. Raise it deliberately after validating a release; a version floor nobody moves eventually blocks everyone.",
   "requiredMinimumVersion": "2.0.0",
 
-  "//hooks": "Approval gates live here so they cannot be edited away. A gate script exits 0 to allow, 2 to block -- and MUST write its reason to stderr, because a blocking hook's stdout is discarded and the user otherwise sees a refusal with no explanation.",
+  "//hooks": "Approval gates live here so they cannot be edited away. A gate script exits 0 to allow, 2 to block -- and must write its reason to stderr, because a blocking hook's stdout is discarded and the user otherwise sees a refusal with no explanation.",
   "hooks": {
     "PreToolUse": [
       {

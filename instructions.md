@@ -169,7 +169,7 @@ defect come out, and defect classes that reached main become a pass or a guard c
 ### plan-repo
 
 - **Trigger:** "plan repo", "plan project", "plan stack", "recommend stack"
-- **What it does:** Interviews you about the project requirements (what it does, how it is delivered -- web, desktop, or both -- scale, constraints) -- but does NOT ask you to pick a stack or a hosting platform. Instead, it spins up research subagents in waves to compare current options (Cloudflare vs Railway, Go vs Rust vs TS, Tauri vs Electron vs Flutter, shadcn vs MUI vs Mantine, Drizzle vs Prisma, etc.) as of today's date, then recommends the best stack for your specific project with trade-offs. You approve or override, then it generates README, design guardrails, and tools reference.
+- **What it does:** Interviews you about the project requirements (what it does, how it is delivered -- web, desktop, or both -- scale, constraints) -- but does not ask you to pick a stack or a hosting platform. Instead, it spins up research subagents in waves to compare current options (Cloudflare vs Railway, Go vs Rust vs TS, Tauri vs Electron vs Flutter, shadcn vs MUI vs Mantine, Drizzle vs Prisma, etc.) as of today's date, then recommends the best stack for your specific project with trade-offs. You approve or override, then it generates README, design guardrails, and tools reference.
 - **When to use:** Before init-repo on new projects, or when evaluating a stack change.
 - **Output:** Infrastructure profile decision (or "local-only, no infrastructure"), stack recommendation with trade-offs, plan file (`tasks/plan-repo.md`), README draft, design guardrails (if UI), tools reference.
 - **Key concept:** It recommends, you decide. Every recommendation is backed by current research, not cached opinions.
@@ -367,7 +367,7 @@ CLAUDE.md files are loaded top-down: root user level → project level → subfo
 - The subfolder has distinct naming conventions, file structure, or testing patterns
 - The subfolder is a separate deployable (e.g., monorepo package)
 
-### When NOT to Create Subfolder CLAUDE.md
+### When Not to Create Subfolder CLAUDE.md
 
 - The subfolder follows the same conventions as root
 - The rules would just repeat or slightly extend root rules

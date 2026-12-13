@@ -47,7 +47,7 @@ Only sync these categories of `.claude/` files from the template:
 | Settings | `.claude/settings.local.json.example` | Replace with template version. |
 | References | `.claude/references/managed-settings.example.json` | Replace with template version. |
 
-Historical removals owned by adopting projects (do NOT sync, audit, or delete if present):
+Historical removals owned by adopting projects (do not sync, audit, or delete if present):
 - Eval suite removed in 0.21.0 (`.claude/evals/`, `scripts/run-evals.mjs`, `.github/workflows/agent-evals.yml`).
 - AI review and scheduled security workflows removed in 0.21.8 (`claude-review.yml`, `security-scan.yml`).
 
@@ -165,7 +165,7 @@ Categorize every finding as **NEW**, **UPDATED**, **DEPRECATED**, or **CURRENT**
 - **Agent frontmatter:** `background`, `isolation`, `context`, `skills`, `memory`, `effort`, `maxTurns`.
 - **Skill frontmatter:** `context: fork`, `agent` (takes effect only alongside `context: fork`), `model`, `effort`, `disable-model-invocation`.
 - **Hook events & settings:** check against `.claude/references/hooks-and-settings.md` (single source of truth; add newly introduced upstream hook events/types/settings to that reference file rather than inline in a skill).
-- **Cost / token efficiency (do NOT disable 1M context window):**
+- **Cost / token efficiency (do not disable 1M context window):**
   - `effort:` set appropriately (`low`/`medium` mechanical, `medium` analysis, `high`/`max` orchestration/planning).
   - Cheapest fitting `model:` (`haiku` step-by-step, `sonnet` analysis, `opus` orchestration/planning).
   - Cache preservation (avoid unnecessary mid-session model switches).

@@ -48,7 +48,7 @@ and an approval gate. Do not insist, and do not run it yourself.
 
 ## Important: Plan in This Session, Execute in Another
 
-This skill produces artifacts ONLY. It does not implement anything. The user will start a
+This skill produces artifacts only. It does not implement anything. The user will start a
 fresh session to execute the plan, keeping context clean.
 
 ## What this produces
@@ -95,7 +95,7 @@ Every prompt must name the feature so the explorer can focus its search:
 
 While the explorers run, consult both knowledge bases:
 
-1. Fetch `https://raw.githubusercontent.com/BoardPandas/LL-G/main/llms.txt`, then the sub-index for each technology the feature will touch (e.g., `kb/<tech>/llms.txt`). Read ALL HIGH-severity entries for those technologies and any MEDIUM entry whose title matches this feature.
+1. Fetch `https://raw.githubusercontent.com/BoardPandas/LL-G/main/llms.txt`, then the sub-index for each technology the feature will touch (e.g., `kb/<tech>/llms.txt`). Read all HIGH-severity entries for those technologies and any MEDIUM entry whose title matches this feature.
 2. Fetch `https://raw.githubusercontent.com/BoardPandas/BP/main/llms.txt`, then each relevant concern index. Load all FOUNDATIONAL entries and RECOMMENDED entries whose tech tags match this project's stack.
 3. Carry what you find forward: LL-G gotchas become "Potential gotchas" bullets in the Implementation Steps; BP patterns shape the Architecture and Implementation Steps sections.
 
@@ -201,7 +201,7 @@ Needs: step 1 (imports the `RateLimitConfig` type it defines)
 - Each criterion maps to at least one test in the Test Plan
 
 ### 7. Out of Scope
-- Explicitly list what this feature does NOT include, to prevent scope creep in the implementation session
+- Explicitly list what this feature does not include, to prevent scope creep in the implementation session
 - Note any follow-up features these exclusions imply
 
 ### 8. Assumptions / Open Questions

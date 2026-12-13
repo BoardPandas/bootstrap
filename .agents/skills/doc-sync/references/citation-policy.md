@@ -90,7 +90,7 @@ export const requireSession = async (req, res, next) => {
 
 Sources: [auth.ts:84-92](src/middleware/auth.ts#L84-L92)
 
-## What NOT to cite
+## What not to cite
 
 - General programming concepts ("HTTP is stateless")
 - Standard library functions when not modified

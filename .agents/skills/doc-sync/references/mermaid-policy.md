@@ -210,6 +210,6 @@ For each invalid block, attempt at most 3 fixes. If still invalid after 3:
 
 Do not delete invalid blocks silently.
 
-## When NOT to use Mermaid
+## When not to use Mermaid
 
 If the relationship is better expressed as a table or a 4-line ASCII sketch, skip Mermaid. Diagrams that try to show > 15 nodes or > 3 levels of nesting are unreadable; replace them with a hierarchy of smaller diagrams or a table.

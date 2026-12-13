@@ -31,7 +31,7 @@ These pieces are fixed on both profiles and are never researched:
 - **Auth:** Better Auth, hosted inside the project's own API
 - **Auth methods:** email/password, social (Google, Microsoft), magic link, passkey, two-factor (TOTP)
 
-Payments are NOT part of the infrastructure. Stripe is the default provider when a project needs payments, but it enters the plan only if the requirements call for it (Step 2, question 8).
+Payments are not part of the infrastructure. Stripe is the default provider when a project needs payments, but it enters the plan only if the requirements call for it (Step 2, question 8).
 
 A desktop project may have no infrastructure at all. See Step 2 question 3 and the routing table in Step 4.
 
@@ -83,7 +83,7 @@ Record two facts from these answers before continuing, because Step 4 routes on 
 Load the knowledge bases BEFORE researching, so known problems and proven patterns inform the recommendation instead of being discovered after implementation.
 
 1. Fetch `https://raw.githubusercontent.com/BoardPandas/LL-G/main/llms.txt` for the technology list.
-2. Fetch the sub-index for every fixed technology present in LL-G (Better Auth at minimum) and read ALL HIGH-severity entries. Also fetch sub-indexes for seed candidates that appear in LL-G (e.g., TypeScript, Next.js, Tailwind CSS) and skim entry titles.
+2. Fetch the sub-index for every fixed technology present in LL-G (Better Auth at minimum) and read all HIGH-severity entries. Also fetch sub-indexes for seed candidates that appear in LL-G (e.g., TypeScript, Next.js, Tailwind CSS) and skim entry titles.
 3. Fetch `https://raw.githubusercontent.com/BoardPandas/BP/main/llms.txt` and load the concern indexes relevant to stack selection (at minimum: database, deployment, environment; design-systems for UI-heavy projects).
 4. Build two running lists:
    - **Selection inputs:** gotchas that should demote or disqualify a candidate (e.g., an ORM whose Better Auth adapter has a HIGH-severity gotcha, or a framework whose Workers adapter is known to be broken). Pass these to the relevant research subagents in Step 4.
@@ -198,7 +198,7 @@ Standard structure, by shape of project:
 - `api/CLAUDE.md` (or `apps/api/CLAUDE.md`): API conventions for the chosen profile (Workers bindings and runtime limits, or container and private networking), Better Auth integration rules, database patterns
 - `desktop/CLAUDE.md` (or `apps/desktop/CLAUDE.md`), when there is a desktop target: the boundary between UI and native core, which operations are allowed to touch the filesystem or OS APIs, local-store and migration rules, and the signing/update invariants that must not be broken
 
-Plan these but do NOT create subfolder CLAUDE.md files until the folders exist.
+Plan these but do not create subfolder CLAUDE.md files until the folders exist.
 
 ## Step 10: Save the Plan
 

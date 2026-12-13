@@ -35,7 +35,7 @@ Before fetching any best practices, check the current date. All recommendations 
 1. Fetch `https://raw.githubusercontent.com/BoardPandas/BP/main/llms.txt` to get all concern categories.
 2. Identify which concerns are relevant based on the detected tech stack from Step 2.
 3. Fetch each relevant concern's `llms.txt` index (e.g., `practices/claude-config/llms.txt`, `practices/safety/llms.txt`).
-4. Read ALL FOUNDATIONAL entries -- these apply to every repo regardless of stack.
+4. Read all FOUNDATIONAL entries -- these apply to every repo regardless of stack.
 5. Read RECOMMENDED entries whose `applies-to` tags match this project's tech stack.
 6. Use these practices as the primary guide for all configuration decisions in Steps 4-12. BP entries include CHECK (verify if already applied) and IMPLEMENT (steps to adopt) sections -- follow the IMPLEMENT steps when building new config.
 

@@ -27,7 +27,7 @@ the input to `/spec-developer`.
 An intent records **a problem worth solving**, in the originator's own words. It is
 deliberately upstream of any solution.
 
-| An intent has | An intent does NOT have |
+| An intent has | An intent does not have |
 |---|---|
 | The problem, and who has it | A chosen technology or library |
 | The outcome that would count as solved | A file structure or API design |

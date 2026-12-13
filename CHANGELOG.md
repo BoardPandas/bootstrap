@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.30.3] - 2026-12-12
+
+### Changed
+- The `builder` agent's comment rule now matches the project rule: follow the surrounding code's comment density, naming, and idiom.
+- Remaining capitalized emphasis (`Read ALL`, `do NOT`, `ONLY`, `MUST still sync`) is gone from the `doc-sync`, `init-repo`, `plan-repo`, `spec-developer`, `apply-practice`, `capture-intent`, `triage-issues`, and `update-practices` skills, `instructions.md`, and two references. Fleet repos already made these edits, so the next template sync no longer reports them as drift. Output-format labels (`NOT-A-CODE-DEFECT`, `FEATURES AVAILABLE BUT NOT CONFIGURED`) and SQL keywords are unchanged.
+
 ## [0.30.2] - 2026-12-12
 
 ### Added
@@ -364,7 +370,8 @@ knowing the solution.
 
 Older releases are in [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
-[Unreleased]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.2...HEAD
+[Unreleased]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.3...HEAD
+[0.30.3]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.2...v0.30.3
 [0.30.2]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.1...v0.30.2
 [0.30.1]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.0...v0.30.1
 [0.30.0]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.29.4...v0.30.0
