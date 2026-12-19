@@ -114,7 +114,7 @@ Server-side projects deploy whole onto **Cloudflare** or **Railway** (fixed on b
 ## Planning
 
 - Phase-based only (Foundation, Core, Polish, Ship) — never timelines.
-- Plan in one session, execute in another; save plans to `tasks/`; use `/spec-developer` for multi-file features.
+- Plan in one session, execute in another; save plans to `tasks/` as `YYYY-MM-DD-slug.md` with YAML frontmatter (`status: active | done | dropped | parked`, optional `branch:`), and keep `status:` current when creating, finishing, or abandoning a plan; use `/spec-developer` for multi-file features.
 - Every plan ends with **Lessons Learned / Gotchas**. After implementation, route discoveries to LL-G via `/add-lesson` and add a check to `scripts/check-claude-wiring.mjs` when statically detectable.
 
 ## Context Management

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Added the `status:` YAML frontmatter convention (`active | done | dropped | parked`, optional `branch:`) and dated `tasks/YYYY-MM-DD-slug.md` naming guidance to `CLAUDE.md` (and synced mirrors).
+
 ## [0.30.4] - 2026-12-12
 
 ### Fixed
