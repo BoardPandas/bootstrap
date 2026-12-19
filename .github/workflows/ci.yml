@@ -11,10 +11,11 @@ on:
 permissions:
   contents: read
 
+# GitHub first. Only the controller sets BP_LINUX_<run>_<attempt> for one trusted retry.
 jobs:
   claude-wiring:
     name: Claude wiring guard
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars[format('BP_LINUX_{0}_{1}', github.run_id, github.run_attempt)] == '1' && 'boardpandas-linux-backup' || 'ubuntu-latest' }}
     steps:
       # Third-party actions are pinned to full commit SHAs: a tag is mutable, so
       # `@v4` re-points wherever the publisher (or an attacker who reaches the

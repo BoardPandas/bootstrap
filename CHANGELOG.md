@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.30.5] - 2026-12-19
+
 ### Changed
+- Linux CI still starts on GitHub. Trusted runs can retry on a BoardPandas backup runner when GitHub cannot start a job or the run stays queued for ten minutes.
 - Added the `status:` YAML frontmatter convention (`active | done | dropped | parked`, optional `branch:`) and dated `tasks/YYYY-MM-DD-slug.md` naming guidance to `CLAUDE.md` (and synced mirrors).
 
 ## [0.30.4] - 2026-12-12
@@ -378,7 +381,8 @@ knowing the solution.
 
 Older releases are in [CHANGELOG-archive.md](CHANGELOG-archive.md).
 
-[Unreleased]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.4...HEAD
+[Unreleased]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.5...HEAD
+[0.30.5]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.4...v0.30.5
 [0.30.4]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.3...v0.30.4
 [0.30.3]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.2...v0.30.3
 [0.30.2]: https://github.com/BoardPandas/claude-code-bootstrap/compare/v0.30.1...v0.30.2
